@@ -357,15 +357,23 @@ header {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
+
 }
 
 .gallery-grid img {
 
-    border-radius: 20px;
-    height: 415px;
-    object-fit: cover;
+    width:100%;
 
-    transition: 0.4s;
+    aspect-ratio: 4 / 5;
+
+    border-radius:20px;
+
+    object-fit:contain;
+
+    background:#ffffff;
+
+    transition:0.4s;
+
 }
 
 /* ====================================
@@ -739,6 +747,8 @@ footer h2 {
         gap: 15px;
         flex-wrap: wrap;
         justify-content: center;
+}
+
 .logo {
 
     font-size: 1.8rem;
@@ -764,11 +774,6 @@ footer h2 {
 
 }
 
-.gallery-grid img {
-
-    height: 300px;
-
-}
     }
 
     .hero h1 {
@@ -810,11 +815,6 @@ footer h2 {
 
 }
 
-.gallery-grid img {
-
-    height: 240px;
-
-}
 
 .countdown-box {
 
@@ -822,4 +822,26 @@ footer h2 {
 
 }
     }
+@media(max-width:768px){
+
+    .gallery-grid {
+
+        grid-template-columns:1fr;
+
+    }
+
+
+    .gallery-grid img {
+
+        aspect-ratio:auto;
+
+        height:auto;
+
+        max-height:none;
+
+        object-fit:contain;
+
+    }
+
+}
 }
